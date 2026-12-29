@@ -1,32 +1,65 @@
 
-name: Unpack Source Archive
+name: Promote Folder to Main
 
 on:
-  push:
-    paths:
-      - 'swh_1_dir_8b94c2722784b2d804fe1b5cccf016e957b811aa.tar.zip'
   workflow_dispatch:
+    inputs:
+      folder:
+        description: Folder to move into the repository root
+        required: true
+        default: extracted/swh:1:dir:8b94c2722784b2d804fe1b5cccf016e957b811aa
 
 permissions:
   contents: write
 
 jobs:
-  unpack:
+  promote:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
+      - name: Checkout main
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
-      - name: Unpack archive
+      - name: Promote folder contents
+        shell: bash
+        env:
+          SOURCE: ${{ inputs.folder }}
         run: |
-          mkdir -p extracted
-          unzip -o swh_1_dir_8b94c2722784b2d804fe1b5cccf016e957b811aa.tar.zip -d extracted
+          set -euo pipefail
 
-      - name: Commit extracted files
+          SOURCE="$(realpath -m "$SOURCE")"
+          ROOT="$(realpath "$GITHUB_WORKSPACE")"
+
+          case "$SOURCE" in
+            "$ROOT"/*) ;;
+            *) echo "Invalid folder path"; exit 1 ;;
+          esac
+
+          test -d "$SOURCE" || {
+            echo "Folder not found"
+            exit 1
+          }
+
+          test "$SOURCE" != "$ROOT/.git"
+          test "$SOURCE" != "$ROOT/.github"
+
+          # Preserve existing root files and workflow files.
+          cp -a "$SOURCE/." "$ROOT/"
+
+          rm -rf "$SOURCE"
+
+      - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add extracted/
-          git diff --cached --quiet || git commit -m "Extract source archive"
-          git push
+
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to promote"
+            exit 0
+          fi
+
+          git commit -m "Promote extracted project to repository root"
+          git push origin main
