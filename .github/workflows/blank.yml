@@ -5,13 +5,12 @@ on:
   workflow_dispatch:
     inputs:
       folder:
-        description: Folder to move into the repository root
+        description: Folder to promote into repository root
         required: true
-        default: extracted/swh:1:dir:8b94c2722784b2d804fe1b5cccf016e957b811aa
+        default: 'extracted/swh:1:dir:8b94c2722784b2d804fe1b5cccf016e957b811aa'
 
 permissions:
   contents: write
-  workflows: write
 
 jobs:
   promote:
@@ -23,46 +22,44 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Validate and promote folder contents
+      - name: Validate and promote folder
         shell: bash
         env:
-          SOURCE: ${{ inputs.folder }}
+          SOURCE_INPUT: ${{ inputs.folder }}
         run: |
           set -euo pipefail
 
           ROOT="$GITHUB_WORKSPACE"
-          SOURCE="$ROOT/$SOURCE"
-
-          SOURCE="$(realpath -m "$SOURCE")"
-          ROOT="$(realpath "$ROOT")"
+          SOURCE="$(realpath -m "$ROOT/$SOURCE_INPUT")"
 
           case "$SOURCE" in
             "$ROOT"/*) ;;
             *)
-              echo "Invalid folder path: outside repository"
+              echo "::error::Invalid source folder."
               exit 1
               ;;
           esac
 
           if [ ! -d "$SOURCE" ]; then
-            echo "Source folder does not exist: $SOURCE"
+            echo "::error::Source folder does not exist."
             exit 1
           fi
 
           if [ "$SOURCE" = "$ROOT/.git" ] || \
-             [ "$SOURCE" = "$ROOT/.github" ]; then
-            echo "Refusing to promote protected Git directories."
+             [ "$SOURCE" = "$ROOT/.github" ] || \
+             [ "$SOURCE" = "$ROOT/.github/workflows" ]; then
+            echo "::error::Protected directory."
             exit 1
           fi
 
-          echo "Promoting contents of: $SOURCE"
+          echo "Promoting: $SOURCE"
+          echo "Preserving existing GitHub workflow files."
 
-          # Copy all files, including hidden files, into repository root.
-          cp -a "$SOURCE/." "$ROOT/"
+          tar -C "$SOURCE" \
+            --exclude='./.github/workflows' \
+            -cf - . | tar -C "$ROOT" -xf -
 
-          # Remove the original extracted directory.
           rm -rf "$SOURCE"
 
       - name: Commit and push to main
@@ -80,6 +77,5 @@ jobs:
             exit 0
           fi
 
-          git commit -m "Promote extracted project to repository root"
-
+          git commit -m "Promote project to repository root"
           git push origin HEAD:main
