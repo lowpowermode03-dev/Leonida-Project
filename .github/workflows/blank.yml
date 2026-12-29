@@ -11,55 +11,75 @@ on:
 
 permissions:
   contents: write
+  workflows: write
 
 jobs:
   promote:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Promote folder contents
+      - name: Validate and promote folder contents
         shell: bash
         env:
           SOURCE: ${{ inputs.folder }}
         run: |
           set -euo pipefail
 
+          ROOT="$GITHUB_WORKSPACE"
+          SOURCE="$ROOT/$SOURCE"
+
           SOURCE="$(realpath -m "$SOURCE")"
-          ROOT="$(realpath "$GITHUB_WORKSPACE")"
+          ROOT="$(realpath "$ROOT")"
 
           case "$SOURCE" in
             "$ROOT"/*) ;;
-            *) echo "Invalid folder path"; exit 1 ;;
+            *)
+              echo "Invalid folder path: outside repository"
+              exit 1
+              ;;
           esac
 
-          test -d "$SOURCE" || {
-            echo "Folder not found"
+          if [ ! -d "$SOURCE" ]; then
+            echo "Source folder does not exist: $SOURCE"
             exit 1
-          }
+          fi
 
-          test "$SOURCE" != "$ROOT/.git"
-          test "$SOURCE" != "$ROOT/.github"
+          if [ "$SOURCE" = "$ROOT/.git" ] || \
+             [ "$SOURCE" = "$ROOT/.github" ]; then
+            echo "Refusing to promote protected Git directories."
+            exit 1
+          fi
 
-          # Preserve existing root files and workflow files.
+          echo "Promoting contents of: $SOURCE"
+
+          # Copy all files, including hidden files, into repository root.
           cp -a "$SOURCE/." "$ROOT/"
 
+          # Remove the original extracted directory.
           rm -rf "$SOURCE"
 
-      - name: Commit and push
+      - name: Commit and push to main
+        shell: bash
         run: |
+          set -euo pipefail
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add -A
+
           if git diff --cached --quiet; then
-            echo "Nothing to promote"
+            echo "Nothing to promote."
             exit 0
           fi
 
           git commit -m "Promote extracted project to repository root"
-          git push origin main
+
+          git push origin HEAD:main
