@@ -79,6 +79,9 @@ GPU results from every platform are collected in #166; how to run the tests is i
 
 ## How to build
 
+For the pinned upstream engines and their common build interface, see
+[the integration workspace](integrations/README.md).
+
 The port isn't downloaded ready-made. It's built on your PC from your own copy.
 
 **The easy way:**

@@ -1,0 +1,27 @@
+{
+  "mandy": {
+    "url": "https://github.com/MandyFR/mandy",
+    "commit": "5c458c6f6e43c6066b8c885fba7636d2bcbfb13f",
+    "workspace": "native"
+  },
+  "clancy-larp": {
+    "url": "https://github.com/ka1qux/clancy-larp",
+    "commit": "ab5db4b4a16608298403e599b99c2053dd1967bc",
+    "workspace": "native"
+  },
+  "vodka-continued": {
+    "url": "https://git.gtahub.st/ClemEsBot1/vodka-continued",
+    "commit": "0209b943fd2b52faa66b208bb5c160a4d9d41fc4",
+    "workspace": "native"
+  },
+  "larp-more-better": {
+    "url": "https://github.com/larp-more-better/larp-more-better",
+    "commit": "8e9044a022072158ce0f7ff0b7ecd2151727cf10",
+    "workspace": "."
+  },
+  "Suspect": {
+    "url": "https://github.com/DKSus17/Suspect",
+    "commit": "7233a6a6432707c0bc090088ea3244bf8e958d01",
+    "workspace": "engine"
+  }
+}

@@ -1,3 +1,18 @@
 [submodule "third_party/rpf9-explorer"]
 	path = third_party/rpf9-explorer
 	url = https://github.com/breadbbbb/rpf9-explorer
+[submodule "mandy"]
+	path = integrations/upstreams/mandy
+	url = https://github.com/MandyFR/mandy
+[submodule "clancy-larp"]
+	path = integrations/upstreams/clancy-larp
+	url = https://github.com/ka1qux/clancy-larp
+[submodule "vodka-continued"]
+	path = integrations/upstreams/vodka-continued
+	url = https://git.gtahub.st/ClemEsBot1/vodka-continued
+[submodule "larp-more-better"]
+	path = integrations/upstreams/larp-more-better
+	url = https://github.com/larp-more-better/larp-more-better
+[submodule "Suspect"]
+	path = integrations/upstreams/Suspect
+	url = https://github.com/DKSus17/Suspect
