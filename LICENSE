@@ -1,1 +1,361 @@
-MIT
+EXPANDED MIT LICENSE
+
+EMIT VERSION 1.0
+
+Copyright (c) [2026] [lowpowermode03-dev]
+
+⸻
+
+ARTICLE I — DEFINITIONS AND INTERPRETATION
+
+1.1 License. This document constitutes the Expanded MIT License, hereinafter referred to as the “License”, governing the use, reproduction, modification, distribution, sublicensing, and other permitted exploitation of the Software.
+
+1.2 Software. “Software” means any computer program, application, library, framework, utility, script, executable, source file, binary file, module, package, or other software component distributed by or on behalf of the Licensor under this License.
+
+1.3 Licensor. “Licensor” means the copyright owner or other authorized rights holder granting permissions under this License.
+
+1.4 Licensee. “Licensee” means any natural person, legal person, organization, institution, company, partnership, government entity, or other party exercising rights under this License.
+
+1.5 Source Code. “Source Code” means the preferred form of the Software for making modifications, including programming files, configuration files, build instructions, scripts, and associated development materials.
+
+1.6 Object Code. “Object Code” means any compiled, translated, bundled, packaged, minified, encoded, or otherwise machine-readable representation of the Software.
+
+1.7 Original Software. “Original Software” means the Software in the form originally distributed by the Licensor, including officially published revisions.
+
+1.8 Modified Software. “Modified Software” means any version of the Original Software that has been altered, adapted, extended, translated, corrected, reorganized, or otherwise changed.
+
+1.9 Derivative Work. “Derivative Work” means a work based upon or incorporating the Software or a substantial portion thereof, to the extent recognized under applicable intellectual property law.
+
+1.10 Distribution. “Distribution” means making the Software available to another party through any means, including electronic transmission, downloads, repositories, websites, application stores, package registries, physical media, hosting services, or other delivery mechanisms.
+
+1.11 Contribution. “Contribution” means any original code, correction, enhancement, documentation, feature, or other material voluntarily submitted for inclusion in the Software.
+
+1.12 Third-Party Material. “Third-Party Material” means any software, library, framework, asset, dataset, documentation, service, or other material that is not owned by the Licensor.
+
+1.13 Commercial Use. “Commercial Use” means any use associated with revenue generation, commercial distribution, paid services, subscriptions, advertising, business operations, or economic activity.
+
+1.14 Documentation. “Documentation” means all accompanying manuals, instructions, specifications, technical descriptions, examples, and explanatory materials.
+
+1.15 Intellectual Property Rights. “Intellectual Property Rights” means copyrights, patent rights, database rights, and other applicable intellectual property rights, excluding rights expressly reserved under this License.
+
+1.16 Interpretation. Headings are included for organizational purposes and shall not independently alter the meaning of any provision. References to the singular include the plural where appropriate. References to applicable law include amendments and successor legislation.
+
+ARTICLE II — GRANT OF LICENSE
+
+2.1 General Grant. Subject to the terms and conditions of this License, the Licensor hereby grants the Licensee a worldwide, perpetual, non-exclusive, royalty-free, irrevocable copyright license to use, reproduce, modify, distribute, sublicense, publish, and otherwise exploit the Software.
+
+2.2 Permitted Activities. The Licensee may:
+
+(a) Use the Software for personal, educational, academic, governmental, research, organizational, and commercial purposes.
+
+(b) Copy the Software in whole or in part.
+
+(c) Modify, adapt, translate, improve, and extend the Software.
+
+(d) Create derivative works and independent applications incorporating the Software.
+
+(e) Integrate the Software into other software, products, services, systems, and platforms.
+
+(f) Distribute original and modified versions.
+
+(g) Sell copies of the Software and products incorporating the Software.
+
+(h) Offer the Software through paid subscriptions or commercial services.
+
+(i) Include the Software in proprietary and closed-source products.
+
+(j) Host, deploy, operate, and execute the Software on local, remote, virtual, cloud, or distributed infrastructure.
+
+(k) Create plugins, extensions, modules, integrations, and additional components.
+
+(l) Port the Software to other operating systems, programming languages, architectures, and hardware platforms.
+
+(m) Maintain private forks and independent development branches.
+
+(n) Publish modifications under separate licensing terms, provided the requirements of this License concerning the portions of the Software remain satisfied.
+
+(o) Bundle the Software with other products and distribute it through third-party marketplaces.
+
+2.3 No Royalty Obligation. The Licensee shall not be required to pay the Licensor royalties, recurring fees, licensing charges, or other compensation solely for exercising the rights granted by this License.
+
+2.4 No Source Disclosure Requirement. The Licensee shall not be required to publish, disclose, or otherwise make available modifications, derivative works, proprietary integrations, or independently developed software.
+
+2.5 No Reciprocity Requirement. The Licensee shall not be obligated to contribute improvements, modifications, corrections, or enhancements to the Licensor or the original project.
+
+2.6 No Restriction on Commercialization. The Licensor expressly permits commercial exploitation of the Software, including incorporation into paid products and services, subject to the applicable requirements of this License.
+
+2.7 Scope of Permission. The rights granted under this Article extend only to rights the Licensor owns or is authorized to license. No permission concerning unrelated third-party rights is implied.
+
+ARTICLE III — COPYRIGHT AND ATTRIBUTION
+
+3.1 Copyright Ownership. The Licensor retains ownership of all copyrights and other intellectual property rights in the Original Software, except for rights expressly granted under this License.
+
+3.2 Preservation of Notices. Any copy or substantial portion of the Software distributed by the Licensee must include the applicable original copyright notice and this License’s permission notice.
+
+3.3 Notice Placement. The notices required by Section 3.2 may appear in a LICENSE file, copyright file, legal notices directory, accompanying documentation, application attribution section, or another reasonable location distributed with the Software.
+
+3.4 Modified Versions. The Licensee may add additional copyright notices identifying original modifications or contributions. Such notices shall not remove, replace, or misrepresent existing copyright ownership.
+
+3.5 Attribution Accuracy. The Licensee shall not falsely represent that the Licensor authored, approved, endorsed, maintained, sponsored, or officially supports a Modified Software version.
+
+3.6 Attribution in Binary Distributions. Where the Software is distributed exclusively in Object Code form, the required notices may accompany the distribution through documentation, an included legal notices file, an accessible attribution screen, or another reasonable method.
+
+3.7 Substantial Portions. Where only a substantial portion of the Software is redistributed, the applicable copyright and permission notices must accompany that portion.
+
+3.8 No Mandatory Promotional Attribution. Nothing in this License requires the Licensee to use the Licensor’s name, logo, or identity in advertisements, promotional campaigns, or product marketing, except where necessary to accurately identify the origin of the Software.
+
+3.9 Independent Contributions. Copyright in independently authored contributions remains with their respective authors, subject to any separate agreements governing those contributions.
+
+ARTICLE IV — MODIFICATION AND DERIVATIVE WORKS
+
+4.1 Right to Modify. The Licensee may modify the Software without obtaining additional authorization from the Licensor.
+
+4.2 Extent of Modification. Permitted modifications include changes to functionality, architecture, algorithms, interfaces, appearance, performance, security, compatibility, documentation, configuration, and implementation.
+
+4.3 Distribution of Modifications. Modified Software may be distributed publicly or privately, commercially or non-commercially.
+
+4.4 Separate Licensing. The Licensee may distribute original contributions under separate licensing arrangements. However, such arrangements shall not eliminate the rights already granted by this License to portions of the Original Software.
+
+4.5 Private Modifications. The Licensee may retain modifications exclusively for private or internal use without disclosure or publication.
+
+4.6 Identification of Changes. Where reasonably practicable, distributors should identify substantial modifications and distinguish them from the Original Software. This is a recommendation and not an independent condition of the license grant.
+
+4.7 No Obligation to Maintain Compatibility. The Licensor is not required to maintain compatibility with Modified Software, forks, extensions, or independently maintained distributions.
+
+4.8 No Obligation to Provide Support. The Licensor has no obligation to provide technical assistance, maintenance, updates, security patches, hosting, or operational support.
+
+ARTICLE V — REDISTRIBUTION
+
+5.1 Redistribution Permission. The Licensee may redistribute the Software in Source Code or Object Code form, subject to the preservation requirements established in this License.
+
+5.2 Permitted Distribution Channels. Redistribution may occur through repositories, websites, package managers, cloud platforms, application stores, software marketplaces, physical media, private networks, or other lawful distribution channels.
+
+5.3 Commercial Redistribution. The Licensee may charge any amount for distributing the Software or products containing it.
+
+5.4 Bundling. The Software may be bundled with other software, applications, hardware, services, or products.
+
+5.5 No Additional Restrictions on Original Software. The Licensee shall not impose additional contractual restrictions on recipients that purport to eliminate the permissions granted to them by this License concerning the Original Software.
+
+5.6 Distribution of Source Code. Where Source Code is redistributed, the applicable copyright and permission notices must accompany the redistributed material.
+
+5.7 Distribution of Object Code. Where Object Code is redistributed, the applicable notices must be provided in a reasonable accompanying form.
+
+5.8 Repository Mirroring. The Licensee may mirror, archive, replicate, or independently host repositories containing the Software.
+
+5.9 Package Publication. The Licensee may publish the Software through package registries and distribution systems without requiring separate approval from the Licensor.
+
+5.10 No Distribution Warranty. The Licensor does not warrant that any particular distribution channel will remain available or compatible.
+
+ARTICLE VI — PATENT RIGHTS
+
+6.1 Patent Grant. To the extent the Licensor has authority to grant such rights, the Licensor grants the Licensee a perpetual, worldwide, non-exclusive, royalty-free patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Software, but only with respect to patent claims necessarily infringed by the Software itself or by a Contribution of the Licensor.
+
+6.2 Limitations. This patent grant does not extend to patent claims infringed by independent modifications, combinations, products, or processes that are not covered by the licensed material.
+
+6.3 No Patent Ownership Transfer. Nothing in this License transfers ownership of any patent to the Licensee.
+
+6.4 Patent Litigation Termination. If the Licensee institutes patent litigation against the Licensor or another party alleging that the Software or a Contribution incorporated within it constitutes direct or contributory patent infringement, the patent licenses granted to that Licensee under this License for the Software shall terminate as of the date such litigation is filed, to the extent permitted by applicable law.
+
+6.5 No Patent Warranty. The Licensor makes no representation that the Software is free from third-party patent claims.
+
+ARTICLE VII — CONTRIBUTIONS
+
+7.1 Voluntary Contributions. Contributions are voluntary unless governed by a separate written agreement.
+
+7.2 Contribution Ownership. A contributor retains ownership of their original contributions unless a separate agreement provides otherwise.
+
+7.3 License of Contributions. By intentionally submitting a Contribution for inclusion in the Software without a separate written license agreement, the contributor grants the Licensor and recipients of the Software the rights necessary to use, reproduce, modify, distribute, and sublicense that Contribution under the terms of this License.
+
+7.4 Authority. A contributor represents that they have sufficient rights or authorization to submit the Contribution under the applicable terms.
+
+7.5 Third-Party Restrictions. Contributors shall not knowingly submit material that violates third-party intellectual property rights or applicable contractual restrictions.
+
+7.6 No Employment Relationship. Submission of a Contribution does not establish employment, partnership, agency, joint venture, or other legal relationship between the contributor and the Licensor.
+
+7.7 No Compensation. Unless separately agreed in writing, contributions are provided without compensation.
+
+7.8 Rejection of Contributions. The Licensor may accept, reject, modify, or remove proposed Contributions at its discretion, subject to applicable legal obligations.
+
+7.9 Contributor Warranties. Except for express representations under a separate written agreement, contributors provide no warranty regarding the performance, suitability, or correctness of their Contributions.
+
+ARTICLE VIII — THIRD-PARTY COMPONENTS AND DEPENDENCIES
+
+8.1 Independent Licensing. Third-Party Material incorporated into, distributed with, or required by the Software remains subject to its own applicable licensing terms.
+
+8.2 No Automatic Relicensing. This License does not automatically relicense third-party libraries, frameworks, assets, fonts, datasets, or other materials.
+
+8.3 Compliance. The Licensee is responsible for complying with the applicable terms governing Third-Party Material they use or redistribute.
+
+8.4 Identification. Where reasonably practicable, the Licensor may identify known third-party components and their respective licenses in accompanying notices or documentation.
+
+8.5 No Ownership Claim. Nothing in this License grants the Licensor ownership of Third-Party Material.
+
+8.6 Dependency Changes. The Licensee may replace, remove, upgrade, or modify dependencies, subject to applicable third-party restrictions.
+
+8.7 External Services. Third-party APIs, hosting providers, cloud platforms, databases, and external services are governed by their respective agreements.
+
+8.8 Independent Responsibility. The Licensor is not responsible for the availability, security, performance, legality, or continued operation of third-party components or services.
+
+ARTICLE IX — TRADEMARKS AND PROJECT IDENTITY
+
+9.1 Trademark Reservation. This License does not grant permission to use the Licensor’s trademarks, registered marks, service marks, logos, trade names, or other branding except where such permission is expressly granted separately or required for accurate attribution.
+
+9.2 Identification. The Licensee may truthfully identify the Software as the original project or state that a product is derived from it.
+
+9.3 No Endorsement. The Licensee shall not imply that the Licensor endorses, sponsors, certifies, maintains, or officially supports a product without authorization.
+
+9.4 Modified Branding. The Licensee may create independent names, logos, and branding for Modified Software, provided such use does not unlawfully infringe the rights of others or create misleading representations.
+
+9.5 Trademark Ownership. All trademark rights remain with their respective owners.
+
+ARTICLE X — SECURITY AND RESPONSIBLE USE
+
+10.1 General Responsibility. The Licensee is responsible for evaluating the Software before deployment, integration, modification, or distribution.
+
+10.2 Security Assessment. The Licensee should independently evaluate security risks, dependencies, configurations, and operational requirements relevant to their intended use.
+
+10.3 Vulnerabilities. The Licensor makes no guarantee that the Software is free from vulnerabilities, malicious behavior, defects, or security weaknesses.
+
+10.4 Deployment Responsibility. The Licensee is responsible for securing their own systems, credentials, infrastructure, networks, and deployments.
+
+10.5 Lawful Use. The Licensee must comply with applicable laws and regulations when using or distributing the Software.
+
+10.6 No Additional Use Restrictions. This Article does not establish a separate field-of-use restriction on the copyright permissions granted under Article II. It does not authorize conduct prohibited by applicable law or grant rights belonging to third parties.
+
+ARTICLE XI — DISCLAIMER OF WARRANTIES
+
+11.1 As-Is Provision. THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+
+11.2 Warranty Exclusion. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSOR DISCLAIMS ALL WARRANTIES, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, ACCURACY, AVAILABILITY, SECURITY, AND SATISFACTORY QUALITY.
+
+11.3 No Performance Guarantee. The Licensor does not guarantee that the Software will operate without interruption, defects, errors, failures, or compatibility problems.
+
+11.4 No Fitness Guarantee. The Licensor does not warrant that the Software is suitable for any particular project, business, device, operating system, environment, or application.
+
+11.5 No Maintenance Guarantee. The Licensor is not obligated to release updates, patches, corrections, improvements, or new versions.
+
+11.6 Third-Party Warranties. Any warranty provided by a third party remains independent of this License.
+
+11.7 Mandatory Rights. Nothing in this Article excludes a warranty or right that cannot legally be excluded under applicable law.
+
+ARTICLE XII — LIMITATION OF LIABILITY
+
+12.1 General Exclusion. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSOR SHALL NOT BE LIABLE FOR ANY CLAIM, DAMAGE, LOSS, OR OTHER LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+12.2 Excluded Damages. Such exclusion includes indirect, incidental, special, exemplary, punitive, and consequential damages, including loss of profits, loss of revenue, loss of data, loss of business opportunities, business interruption, system failure, and procurement of substitute goods or services.
+
+12.3 Application. The limitations in this Article apply regardless of the legal theory asserted, including contract, tort, negligence, strict liability, or another basis of liability.
+
+12.4 Prior Notice. The limitations apply even if the Licensor has been advised of the possibility of such damages, to the extent permitted by law.
+
+12.5 Independent Modifications. The Licensor shall not be responsible for damages resulting from modifications, integrations, configurations, deployments, or distributions independently made by the Licensee or another party.
+
+12.6 Non-Excludable Liability. Nothing in this License excludes or limits liability that cannot lawfully be excluded or limited.
+
+ARTICLE XIII — INDEMNIFICATION
+
+13.1 Licensee Responsibility. The Licensee is responsible for their own use, modification, deployment, commercialization, and distribution of the Software.
+
+13.2 Third-Party Claims. To the extent permitted by applicable law, the Licensee shall be responsible for claims arising from their own unlawful conduct, unauthorized modifications, misleading representations, or violations of third-party rights.
+
+13.3 No Automatic Indemnity Obligation. Nothing in this License independently creates a general obligation for the Licensee to indemnify the Licensor for all claims associated with the Software.
+
+13.4 Independent Agreements. Additional indemnification obligations may be established through a separate written agreement between the relevant parties.
+
+ARTICLE XIV — TERMINATION
+
+14.1 Automatic Termination. The rights granted under this License shall automatically terminate for a Licensee who materially violates its applicable conditions.
+
+14.2 Cure. Where the violation is capable of correction, the Licensee may reinstate the terminated rights by curing the violation within thirty (30) days after becoming aware of it.
+
+14.3 Reinstatement. Upon effective correction of the violation, the license rights shall be reinstated prospectively, subject to applicable law.
+
+14.4 Existing Recipients. Termination of a particular Licensee’s rights shall not automatically terminate the rights of other recipients who have independently obtained the Software and comply with this License.
+
+14.5 Existing Copies. Copies lawfully distributed to compliant recipients before termination remain licensed under this License.
+
+14.6 Survival. Provisions concerning ownership, attribution, disclaimers, liability, interpretation, and other provisions that by their nature should survive shall remain effective to the extent permitted by law.
+
+14.7 No Retroactive Revocation. The Licensor shall not revoke permissions already validly granted to compliant recipients merely because a new version of the Software or this License is published.
+
+ARTICLE XV — LICENSE VERSIONS AND UPDATES
+
+15.1 Version Identification. Each release of this License may be identified by a version number and publication date.
+
+15.2 Future Versions. The Licensor may publish subsequent versions of this License.
+
+15.3 Existing Distributions. Unless expressly agreed otherwise, Software distributed under a particular version remains governed by that version.
+
+15.4 Optional Adoption. A Licensee may elect to use a later version only where the applicable licensing terms expressly permit that election or the Licensor separately authorizes it.
+
+15.5 No Unilateral Modification. A later version of this License shall not automatically change the licensing terms of previously distributed Software.
+
+ARTICLE XVI — GOVERNING LAW AND JURISDICTION
+
+16.1 Applicable Law. This License shall be interpreted in accordance with applicable law, without regard to conflict-of-law principles, except where mandatory legal provisions require otherwise.
+
+16.2 Jurisdiction. Any dispute concerning this License shall be determined by a court or other competent authority having jurisdiction under applicable law.
+
+16.3 Mandatory Consumer Rights. Nothing in this Article deprives a party of mandatory legal protections or jurisdictional rights that cannot lawfully be waived.
+
+16.4 International Application. The License is intended to operate internationally, subject to differences in applicable copyright, patent, contract, and other laws.
+
+ARTICLE XVII — SEVERABILITY AND WAIVER
+
+17.1 Severability. If any provision of this License is held invalid, unlawful, or unenforceable, that provision shall be modified to the minimum extent necessary to make it enforceable, where legally permissible.
+
+17.2 Remaining Provisions. The invalidity or unenforceability of one provision shall not automatically invalidate the remaining provisions.
+
+17.3 No Implied Waiver. Failure by the Licensor to enforce any provision shall not constitute a waiver of that provision or any other right.
+
+17.4 Written Waiver. Any waiver must be expressly made by a party authorized to grant it.
+
+17.5 Independent Rights. Rights and remedies available under applicable law remain available unless expressly and lawfully modified by this License.
+
+ARTICLE XVIII — ENTIRE LICENSE AND INTERPRETATION
+
+18.1 Complete Terms. This License constitutes the complete licensing terms governing the Software to the extent that no separate written agreement expressly supersedes or supplements it.
+
+18.2 No Partnership. Nothing in this License creates a partnership, employment relationship, joint venture, agency, franchise, or fiduciary relationship.
+
+18.3 No Additional Permission Requirement. The Licensee is not required to contact the Licensor or request additional authorization to exercise rights expressly granted herein.
+
+18.4 No Implied Transfer. Except for the rights expressly granted, no ownership or intellectual property rights are transferred.
+
+18.5 Electronic Copies. An electronically distributed copy of this License shall have the same licensing effect as a physically distributed copy, subject to applicable law.
+
+18.6 Acceptance. The Licensee’s exercise of rights under this License constitutes acceptance of its applicable terms.
+
+18.7 Interpretation of Ambiguities. This License shall be interpreted according to its ordinary meaning, purpose, and applicable legal principles. No provision shall be interpreted to create a restriction that is not expressly established by its text.
+
+ARTICLE XIX — RESERVATION OF RIGHTS
+
+19.1 Reserved Rights. All rights not expressly granted under this License are reserved by their respective owners.
+
+19.2 No Ownership Transfer. Distribution of the Software does not transfer ownership of the Original Software to the Licensee.
+
+19.3 No Exclusive Rights. The Licensor may independently use, modify, distribute, license, commercialize, or otherwise exploit the Software.
+
+19.4 Multiple Licenses. The Licensor may distribute the Software under additional licenses or alternative licensing arrangements, provided that rights previously granted under this License are not unlawfully withdrawn.
+
+19.5 Independent Development. Nothing in this License prevents the Licensor or any other party from independently developing competing or similar software.
+
+ARTICLE XX — FINAL LICENSE GRANT
+
+Subject to the conditions established herein, the Licensee is granted the right to use, reproduce, modify, distribute, sublicense, commercialize, and otherwise exploit the Software for any lawful purpose, without royalty obligations, mandatory publication of modifications, or mandatory contribution to the original project.
+
+The Licensor retains ownership of the Original Software and grants the permissions stated in this License without providing any guarantee concerning the Software’s quality, functionality, security, suitability, or continued availability.
+
+The Licensee acknowledges that the Software is provided on an “AS IS” basis and that the exercise of the rights granted herein is undertaken at the Licensee’s own responsibility.
+
+This License shall apply to all copies of the Software distributed with or accompanied by this License, subject to its terms and applicable law.
+
+⸻
+
+END OF LICENSE
+
+Expanded MIT License — EMIT v1.0
+
+Copyright (c) [2026] [lowpowermode03-dev]
+
+Permission is hereby granted under the terms and conditions of this License.
