@@ -8,9 +8,11 @@
 
 #include "vulkan_backend.h"
 #include "present_compose_spv.h"
+#include "gpu_retry.h"
 
 #include <array>
 #include <cstdint>
+#include <chrono>
 #include <cstring>
 
 namespace leonida {
@@ -39,21 +41,29 @@ public:
         : context_(context), memory_(memory) {}
 
     ~PresentComposer() {
-        const VkDevice device = context_.device();
-        auto& vk = context_.vk;
         release_target();
-        if (pipeline_) vk.vkDestroyPipeline(device, pipeline_, nullptr);
-        if (pipeline_layout_) vk.vkDestroyPipelineLayout(device, pipeline_layout_, nullptr);
-        if (pool_) vk.vkDestroyDescriptorPool(device, pool_, nullptr);  // frees its sets
-        if (set_layout_) vk.vkDestroyDescriptorSetLayout(device, set_layout_, nullptr);
+        release_pipeline();
     }
     PresentComposer(const PresentComposer&) = delete;
     PresentComposer& operator=(const PresentComposer&) = delete;
 
-    // Builds the pipeline once; false when the device cannot (a function is missing, or creation fails).
+    // Retry failed initialization with a bounded backoff. No resources from a
+    // failed attempt have been submitted to the GPU.
     bool ready() {
-        if (state_ != State::untried) return state_ == State::ready;
-        state_ = State::failed;
+        if (state_ == State::ready) return true;
+        if (!retry_.due(now_ms())) return false;
+        if (create_pipeline()) {
+            state_ = State::ready;
+            retry_.reset();
+            return true;
+        }
+        release_pipeline();
+        retry_.failed(now_ms());
+        return false;
+    }
+
+private:
+    bool create_pipeline() {
         auto& vk = context_.vk;
         const VkDevice device = context_.device();
         if (!vk.vkCreateDescriptorSetLayout || !vk.vkCreateDescriptorPool || !vk.vkAllocateDescriptorSets ||
@@ -72,14 +82,18 @@ public:
         VkDescriptorSetLayoutCreateInfo set_info{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};
         set_info.bindingCount = std::uint32_t(bindings.size());
         set_info.pBindings = bindings.data();
-        if (vk.vkCreateDescriptorSetLayout(device, &set_info, nullptr, &set_layout_) != VK_SUCCESS) return false;
+        VkDescriptorSetLayout set_layout = VK_NULL_HANDLE;
+        if (vk.vkCreateDescriptorSetLayout(device, &set_info, nullptr, &set_layout) != VK_SUCCESS) return false;
+        set_layout_ = set_layout;
         const std::array<VkDescriptorPoolSize, 2> sizes{{{VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, 2 * frame_slots},
                                                           {VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, frame_slots}}};
         VkDescriptorPoolCreateInfo pool_info{VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};
         pool_info.maxSets = frame_slots;
         pool_info.poolSizeCount = std::uint32_t(sizes.size());
         pool_info.pPoolSizes = sizes.data();
-        if (vk.vkCreateDescriptorPool(device, &pool_info, nullptr, &pool_) != VK_SUCCESS) return false;
+        VkDescriptorPool pool = VK_NULL_HANDLE;
+        if (vk.vkCreateDescriptorPool(device, &pool_info, nullptr, &pool) != VK_SUCCESS) return false;
+        pool_ = pool;
         std::array<VkDescriptorSetLayout, frame_slots> layouts;
         layouts.fill(set_layout_);
         VkDescriptorSetAllocateInfo allocate{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO};
@@ -93,7 +107,9 @@ public:
         layout_info.pSetLayouts = &set_layout_;
         layout_info.pushConstantRangeCount = 1;
         layout_info.pPushConstantRanges = &push;
-        if (vk.vkCreatePipelineLayout(device, &layout_info, nullptr, &pipeline_layout_) != VK_SUCCESS) return false;
+        VkPipelineLayout pipeline_layout = VK_NULL_HANDLE;
+        if (vk.vkCreatePipelineLayout(device, &layout_info, nullptr, &pipeline_layout) != VK_SUCCESS) return false;
+        pipeline_layout_ = pipeline_layout;
         VkShaderModuleCreateInfo module_info{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
         module_info.codeSize = sizeof(present_compose_spirv);
         module_info.pCode = present_compose_spirv;
@@ -107,10 +123,10 @@ public:
             vk.vkCreateComputePipelines(device, VK_NULL_HANDLE, 1, &pipeline_info, nullptr, &pipeline_);
         vk.vkDestroyShaderModule(device, module, nullptr);
         if (created != VK_SUCCESS) return false;
-        state_ = State::ready;
         return true;
     }
 
+public:
     // The RGBA16F image of `extent` the pass writes (storage + transfer source), made again when the extent changes.
     // The caller has made the queue idle first when this returns after a change (changed() says so): the old image
     // may still be in use.
@@ -228,7 +244,26 @@ public:
 
 
 private:
-    enum class State { untried, ready, failed };
+    enum class State { untried, ready };
+
+    static std::uint64_t now_ms() {
+        return static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::milliseconds>(
+            std::chrono::steady_clock::now().time_since_epoch()).count());
+    }
+
+    void release_pipeline() {
+        const VkDevice device = context_.device();
+        auto& vk = context_.vk;
+        if (pipeline_) vk.vkDestroyPipeline(device, pipeline_, nullptr);
+        if (pipeline_layout_) vk.vkDestroyPipelineLayout(device, pipeline_layout_, nullptr);
+        if (pool_) vk.vkDestroyDescriptorPool(device, pool_, nullptr);
+        if (set_layout_) vk.vkDestroyDescriptorSetLayout(device, set_layout_, nullptr);
+        pipeline_ = VK_NULL_HANDLE;
+        pipeline_layout_ = VK_NULL_HANDLE;
+        pool_ = VK_NULL_HANDLE;
+        set_layout_ = VK_NULL_HANDLE;
+        sets_ = {};
+    }
 
     void release_target() {
         auto& vk = context_.vk;
@@ -245,6 +280,7 @@ private:
     VulkanContext& context_;
     VkPhysicalDeviceMemoryProperties memory_;
     State state_ = State::untried;
+    GpuRetry retry_;
     VkDescriptorSetLayout set_layout_ = VK_NULL_HANDLE;
     VkDescriptorPool pool_ = VK_NULL_HANDLE;
     std::array<VkDescriptorSet, frame_slots> sets_{};
